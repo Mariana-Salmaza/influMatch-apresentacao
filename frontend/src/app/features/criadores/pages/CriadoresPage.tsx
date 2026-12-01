@@ -9,6 +9,7 @@ import {
   type DadosFiltroRankingInfluenciadores,
 } from "@/app/schemas";
 import { rankingsService } from "@/app/services/rankings/rankingsService";
+import { nichosService } from "@/app/services/nichos/nichosService";
 import { obterTermoColetaYoutube } from "@/app/utils/coletaYoutube";
 import { validarComSchema } from "@/app/utils/validacao";
 import { useQuery } from "@tanstack/react-query";
@@ -25,6 +26,10 @@ export function CriadoresPage() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const { coletarPorTermo, coletando } = useColetaYoutube();
+const { data: nichos = [] } = useQuery({
+  queryKey: ["nichos"],
+  queryFn: () => nichosService.listarNichos(),
+});
 
   const filtrosUrl = useMemo(() => {
     return ConstrutorFiltrosCriadores.extrairFiltrosDaUrl(searchParams);
@@ -140,6 +145,7 @@ export function CriadoresPage() {
 
       <CriadoresFiltros
         key={searchParams.toString()}
+nichos={nichos}
         filtrosAtuais={filtrosValidados}
         carregandoBuscaYoutube={coletando}
         aoAplicarFiltros={aplicarFiltros}

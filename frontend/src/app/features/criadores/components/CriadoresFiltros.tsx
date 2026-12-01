@@ -1,3 +1,4 @@
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Search, Video } from "lucide-react";
 import { useForm } from "react-hook-form";
@@ -12,6 +13,7 @@ import {
 } from "@/app/schemas";
 
 type CriadoresFiltrosProps = {
+  nichos: { id: string; nome: string }[];
   filtrosAtuais: DadosFiltroRankingInfluenciadores;
   carregandoBuscaYoutube: boolean;
   aoAplicarFiltros: (filtros: DadosFiltroRankingInfluenciadores) => void;
@@ -39,12 +41,21 @@ const opcoesOrdenacao = [
  * Exibe os filtros do banco e a ação explícita de busca no YouTube.
  */
 export function CriadoresFiltros({
+  nichos,
   filtrosAtuais,
   carregandoBuscaYoutube,
   aoAplicarFiltros,
   aoBuscarNoYoutube,
   aoLimparFiltros,
 }: CriadoresFiltrosProps) {
+  const opcoesNicho = [
+    { label: "Todos os nichos", value: "" },
+    ...nichos.map((nicho) => ({
+      label: nicho.nome,
+      value: nicho.nome,
+    })),
+  ];
+
   const {
     register,
     handleSubmit,
@@ -107,8 +118,9 @@ export function CriadoresFiltros({
           {...register("busca")}
         />
 
-        <Input
-          placeholder="Nicho"
+        <Select
+          opcoes={opcoesNicho}
+          placeholder="Selecione um nicho"
           erro={errors.nicho?.message}
           {...register("nicho")}
         />
@@ -151,3 +163,4 @@ export function CriadoresFiltros({
     </form>
   );
 }
+
