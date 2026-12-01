@@ -223,9 +223,11 @@ export class YoutubeService {
     return Number.isNaN(ttl) ? 3600 : ttl;
   }
   /**
-   * Verifica se o canal declarou Brasil como país no próprio cadastro do YouTube.
+   * Aceita canais que declaram Brasil ou não informam o país.
    */
   private ehCanalBrasileiro(canal: YoutubeCanalItem): boolean {
-    return canal.snippet?.country?.toUpperCase() === 'BR';
+    const pais = canal.snippet?.country?.trim().toUpperCase();
+
+    return !pais || pais === 'BR';
   }
 }
