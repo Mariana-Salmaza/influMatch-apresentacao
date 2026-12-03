@@ -120,7 +120,6 @@ export function CriadoresFiltros({
 
         <Select
           opcoes={opcoesNicho}
-          placeholder="Selecione um nicho"
           erro={errors.nicho?.message}
           {...register("nicho")}
         />
